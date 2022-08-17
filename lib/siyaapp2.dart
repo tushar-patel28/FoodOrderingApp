@@ -12,12 +12,10 @@ class _siyaapppage2State extends State<siyaapppage2> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-      ),
       body: SafeArea(
         child: Column(
           children: [
+            SizedBox(height: 15,),
             Container(
               margin: EdgeInsets.symmetric(),
               padding: EdgeInsets.all(20),
@@ -88,7 +86,7 @@ class _siyaapppage2State extends State<siyaapppage2> {
             Container(
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(5),
-                  color: Colors.grey.shade300),
+                  color: Colors.grey.shade200),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -115,7 +113,7 @@ class _siyaapppage2State extends State<siyaapppage2> {
                   ),
                   Row(
                     children: [
-                      Text('Sandwich, Italian, Strret Food',style: TextStyle(fontSize: 18),),
+                      Text('Sandwich, Italian, Strret Food',style: TextStyle(fontSize: 19,fontWeight: FontWeight.w400),),
                       Row(
                         children: [
                          // Icon(icon)
@@ -125,7 +123,7 @@ class _siyaapppage2State extends State<siyaapppage2> {
                     ],
                   ),
                   SizedBox(height: 10,),
-                  Text('75+ orders placed from here recently'),
+                  Text('75+ orders placed from here recently',style: TextStyle(fontSize: 15),),
                 ],
               ),
             )
