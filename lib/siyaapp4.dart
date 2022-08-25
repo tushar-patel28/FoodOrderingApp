@@ -35,7 +35,7 @@ class _siyaapp4State extends State<siyaapp4> {
           size: 27,
         ),
       ),
-      body: Column(
+      body: ListView(
         children: [
           Container(
             child: Column(
@@ -159,7 +159,7 @@ class _siyaapp4State extends State<siyaapp4> {
                           ),
                         ],
                       ),
-                      SizedBox(width: 110,),
+                      SizedBox(width: 130,),
                       Image.asset(
                         'images/image12.png',
                         height: 150,
@@ -169,6 +169,185 @@ class _siyaapp4State extends State<siyaapp4> {
                     ],
                   ),
                 ),
+                SizedBox(height: 22,),
+                Container(
+                  decoration: BoxDecoration(
+                      color: Colors.grey.shade200,
+                      borderRadius: BorderRadius.circular(20)),
+                  child: Row(
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          //Icon(Icons.ve)
+                          Text(
+                            'Veg  Cheese Sandwich Grilled',
+                            style: TextStyle(
+                                fontSize: 18, fontWeight: FontWeight.bold),
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.star, color: Colors.green[500]),
+                              Icon(Icons.star, color: Colors.green[500]),
+                              Icon(Icons.star, color: Colors.green[500]),
+                              Icon(Icons.star, color: Colors.green[500]),
+                              const Icon(Icons.star, color: Colors.black),
+                            ],
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Text(
+                            'Rs.100',
+                            style: TextStyle(
+                                fontSize: 18, fontWeight: FontWeight.bold),
+                          ),
+                          SizedBox(height: 10,),
+
+                          Row(
+                            children: [
+                              Icon(Icons.favorite_border),
+                              SizedBox(width: 10,),
+                              Icon(Icons.shopping_cart),
+                            ],
+                          ),
+                        ],
+                      ),
+                      SizedBox(width: 60,),
+                      Image.asset(
+                        'images/image13.png',
+                        height: 150,
+                        width: 100,
+                        fit: BoxFit.cover,
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 20,),
+                Container(
+                  decoration: BoxDecoration(
+                      color: Colors.grey.shade200,
+                      borderRadius: BorderRadius.circular(20)),
+
+                  child: Row(
+
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Special Club Sandwich',
+                            style: TextStyle(
+                                fontSize: 18, fontWeight: FontWeight.bold),
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.star, color: Colors.green[500]),
+                              Icon(Icons.star, color: Colors.green[500]),
+                              Icon(Icons.star, color: Colors.green[500]),
+                              Icon(Icons.star, color: Colors.green[500]),
+                              const Icon(Icons.star, color: Colors.black),
+                            ],
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Text(
+                            'Rs.100',
+                            style: TextStyle(
+                                fontSize: 18, fontWeight: FontWeight.bold),
+                          ),
+                          SizedBox(height: 10,),
+                          Row(
+                            children: [
+                              Icon(Icons.favorite_border),
+                              SizedBox(width: 10,),
+                              Icon(Icons.shopping_cart),
+                            ],
+                          ),
+
+                        ],
+                      ),
+                      SizedBox(width: 120,),
+                      Image.asset(
+                        'images/img.png',
+                        height: 150,
+                        width: 100,
+                        fit: BoxFit.cover,
+                      ),
+
+                    ],
+                  ),
+                ),
+                SizedBox(height: 20,),
+                Container(
+                  decoration: BoxDecoration(
+                      color: Colors.grey.shade200,
+                      borderRadius: BorderRadius.circular(20)),
+
+                  child: Row(
+
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Veg Sandwich Grilled',
+                            style: TextStyle(
+                                fontSize: 18, fontWeight: FontWeight.bold),
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.star, color: Colors.green[500]),
+                              Icon(Icons.star, color: Colors.green[500]),
+                              Icon(Icons.star, color: Colors.green[500]),
+                              Icon(Icons.star, color: Colors.green[500]),
+                              const Icon(Icons.star, color: Colors.black),
+                            ],
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Text(
+                            'Rs.80',
+                            style: TextStyle(
+                                fontSize: 18, fontWeight: FontWeight.bold),
+                          ),
+                          SizedBox(height: 10,),
+                          Row(
+                            children: [
+                              Icon(Icons.favorite_border),
+                              SizedBox(width: 10,),
+                              Icon(Icons.shopping_cart),
+                            ],
+                          ),
+
+                        ],
+                      ),
+                      SizedBox(width: 130,),
+                      Image.asset(
+                        'images/image13.png',
+                        height: 150,
+                        width: 100,
+                        fit: BoxFit.cover,
+                      ),
+
+                    ],
+                  ),
+                ),
+               // SizedBox(height: 20,),
                 SizedBox(height: 22,),
                 Container(
                   decoration: BoxDecoration(
@@ -217,7 +396,7 @@ class _siyaapp4State extends State<siyaapp4> {
                           ),
                         ],
                       ),
-                      SizedBox(width: 40,),
+                      SizedBox(width: 60,),
                       Image.asset(
                         'images/image13.png',
                         height: 150,
@@ -227,6 +406,7 @@ class _siyaapp4State extends State<siyaapp4> {
                     ],
                   ),
                 ),
+
 
 
               ],

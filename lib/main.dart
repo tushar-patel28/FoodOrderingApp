@@ -14,6 +14,7 @@ import 'siyaapp1.dart';
 import 'siyaapp2.dart';
 import 'siyaapp3.dart';
 import 'siyaapp4.dart';
+import 'siyaapp5.dart';
 
 void main()async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -58,7 +59,7 @@ class _MyAppState extends State<MyApp> {
             title: 'Siya\'s Page',
             theme: Styles.themeData(themeChangeProvider.darkTheme, context),
             debugShowCheckedModeBanner: false,
-            home: siyaapp4(),
+            home: siyaapp5(),
           );
         },
       ),
