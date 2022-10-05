@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 // 'package:siyaa/ChangeTheme.dart';
 import 'package:siyaa/demoui.dart';
+import 'package:siyaa/finallogin.dart';
 import 'package:siyaa/preferences.dart';
 import 'package:siyaa/profile.dart';
 import 'package:provider/provider.dart';
@@ -10,6 +11,7 @@ import 'package:siyaa/project3.dart';
 import 'package:siyaa/sign.dart';
 import 'package:siyaa/siyaapp7.dart';
 import 'package:siyaa/travel.dart';
+import 'package:siyaa/welcomepage.dart';
 import 'package:siyaa/zomato.dart';
 import 'DarkThemeStyle.dart';
 import 'login.dart';
@@ -25,7 +27,12 @@ import 'siyaapp6.dart';
 import 'wd1.dart';
 import 'zomato.dart';
 import 'demo1.dart';
+import 'fwelcome.dart';
+import 'WelcomePage.dart';
+import 'Signup.dart';
 
+import 'finallogin.dart';
+import 'signupf.dart';
 void main()async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -69,7 +76,7 @@ class _MyAppState extends State<MyApp> {
             title: 'Siya\'s Page',
             theme: Styles.themeData(themeChangeProvider.darkTheme, context),
             debugShowCheckedModeBanner: false,
-            home: demo1(),
+            home: Signup(),
           );
         },
       ),
@@ -210,20 +217,7 @@ class _MyHomePageState extends State<MyHomePage> {
         // Center is a layout widget. It takes a single child and positions it
         // in the middle of the parent.
         child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Invoke "debug painting" (press "p" in the console, choose the
-          // "Toggle Debug Paint" action from the Flutter Inspector in Android
-          // Studio, or the "Toggle Debug Paint" command in Visual Studio Code)
-          // to see the wireframe for each widget.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
+
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             const Text(
