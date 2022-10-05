@@ -10,6 +10,7 @@ class Signup extends StatefulWidget {
 }
 
 class _SignupState extends State<Signup> {
+  RegExp regExp = RegExp(Signup.pattern);
   TextEditingController Firstname=TextEditingController();TextEditingController LastName=TextEditingController();TextEditingController Email=TextEditingController();
   TextEditingController Password = TextEditingController();
   GlobalKey<ScaffoldState> globalKey = GlobalKey<ScaffoldState>();
@@ -18,19 +19,16 @@ class _SignupState extends State<Signup> {
   //Future<Widget> build(BuildContext context) async {
     //return Container();
   void validation(){
-    if(Firstname.text.trim().isEmpty||Firstname.text.trim()==null){
-      var showSnackBar = globalKey.currentState?.showSnackBar(SnackBar(content: Text('firstname is empty')));
+    if(Firstname.text.trim().isEmpty||Firstname.text.trim()==null) {
+      final snackBar = SnackBar(content: Text('vhfvhyv'));
+      ScaffoldMessenger.of(context).showSnackBar(snackBar);
       return;
+    }
+    else if(regExp.hasMatch(email.text)){
+
     }
 
-    if(Email.text.trim().isEmpty||Email.text.trim()==null){
-      var showSnackBar = globalKey.currentState?.showSnackBar(SnackBar(content: Text('firstname is empty')));
-      return;
-    }
-    if(Password.text.trim().isEmpty||Password.text.trim()==null){
-      var showSnackBar = globalKey.currentState?.showSnackBar(SnackBar(content: Text('firstname is empty')));
-      return;
-    }
+
 
   }
 
@@ -59,9 +57,9 @@ class _SignupState extends State<Signup> {
       body: SafeArea(
         child: Container(
           margin: EdgeInsets.symmetric(vertical: 50),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          child: ListView(
+           // crossAxisAlignment: CrossAxisAlignment.start,
+            //mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Text(
                 'Sign Up',
@@ -77,7 +75,7 @@ class _SignupState extends State<Signup> {
                   children: [
                     MyTextField(
                       controller: Firstname,
-                      obscureText: false,hintText: 'firstname',),
+                      obscureText: false,hintText: 'Firstname',),
                     MyTextField(controller: LastName,obscureText: false,hintText: 'lastname'),
                     MyTextField(controller: Email, obscureText: false,hintText: 'Email'),
                     MyTextField(controller: Password, obscureText:true,hintText: 'Password'),

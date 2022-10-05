@@ -10,6 +10,8 @@ class appsiya extends StatefulWidget {
 }
 
 class _appsiyaState extends State<appsiya> {
+  TextEditingController countryController = TextEditingController();
+  var phone="";
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -69,30 +71,44 @@ class _appsiyaState extends State<appsiya> {
           ),
           ClipRRect(
             child: Container(
+              height: 55,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.all(Radius.circular(15)),color: Colors.grey.shade200
-              ),
-              //height: 80,
-              // width: 80,
-              //color: Colors.grey.shade200,
-              margin: EdgeInsets.all(12),
-              padding: EdgeInsets.all(10),
+                  border: Border.all(width: 1, color: Colors.grey),
+                  borderRadius: BorderRadius.circular(10)),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   SizedBox(
-                    width: 30,
+                    width: 10,
                   ),
-                  Image.asset('images/image7.png',
-                      height: 25, width: 50, fit: BoxFit.cover),
-                  Icon(
-                    Icons.arrow_drop_down_sharp,
-                    size: 40,
+                  SizedBox(
+                    width: 40,
+                    child: TextField(
+                      controller: countryController,
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                        border: InputBorder.none,
+                      ),
+                    ),
                   ),
-                  SizedBox(width: 20,),
-                  Text('+91',style: TextStyle(fontSize: 25),),
-                  SizedBox(width: 10,),
-                  Text('Enter Mobile Number',style: TextStyle(color: Colors.grey.shade700,fontSize: 18),),
+                  Text(
+                    "|",
+                    style: TextStyle(fontSize: 33, color: Colors.grey),
+                  ),
+                  SizedBox(
+                    width: 10,
+                  ),
+                  Expanded(
+                      child: TextField(
+                        onChanged: (value){
+                          phone=value;
+                        },
+                        keyboardType: TextInputType.phone,
+                        decoration: InputDecoration(
+                          border: InputBorder.none,
+                          hintText: "Phone",
+                        ),
+                      ))
                 ],
               ),
             ),
