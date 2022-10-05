@@ -2,7 +2,6 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 // 'package:siyaa/ChangeTheme.dart';
 import 'package:siyaa/demoui.dart';
-import 'package:siyaa/phone.dart';
 import 'package:siyaa/preferences.dart';
 import 'package:siyaa/profile.dart';
 import 'package:provider/provider.dart';
@@ -15,7 +14,6 @@ import 'siyaapp1.dart';
 import 'siyaapp2.dart';
 import 'siyaapp3.dart';
 import 'siyaapp4.dart';
-import 'siyaapp5.dart';
 
 void main()async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -60,7 +58,7 @@ class _MyAppState extends State<MyApp> {
             title: 'Siya\'s Page',
             theme: Styles.themeData(themeChangeProvider.darkTheme, context),
             debugShowCheckedModeBanner: false,
-            home: MyPhone(),
+            home: siyaapp4(),
           );
         },
       ),

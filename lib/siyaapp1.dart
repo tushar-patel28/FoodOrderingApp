@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:siyaa/siyaapp2.dart';
 
 class appsiya extends StatefulWidget {
   const appsiya({Key? key}) : super(key: key);
@@ -124,7 +125,11 @@ class _appsiyaState extends State<appsiya> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text('Continue',style: TextStyle(fontSize: 22),),
+                TextButton(
+                    onPressed: () {
+                      Navigator.pushReplacement(context,
+                          MaterialPageRoute(builder: (context) => siyaapppage2()));
+                    },child: Text('Continue',style: TextStyle(fontSize: 22,color: Colors.black),)),
                 SizedBox(
                   width: 30,
                 ),
@@ -192,7 +197,7 @@ class _appsiyaState extends State<appsiya> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text('Terms of Service',style: TextStyle(fontSize: 15),),
-              SizedBox(width: 20,),Text('Privacy Policy',style: TextStyle(fontSize: 15),),SizedBox(width: 20,),Text('Content Polices',style: TextStyle(fontSize: 15),),
+              SizedBox(width: 20,),Text('Privacy Policy',style: TextStyle(fontSize: 15),),SizedBox(width: 20,),Text('Content Policies',style: TextStyle(fontSize: 15),),
             ],
           )
 

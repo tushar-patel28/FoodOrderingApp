@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:siyaa/siyaapp3.dart';
 
 class siyaapppage2 extends StatefulWidget {
   const siyaapppage2({Key? key}) : super(key: key);
@@ -21,7 +22,7 @@ class _siyaapppage2State extends State<siyaapppage2> {
               padding: EdgeInsets.all(20),
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.all(Radius.circular(15)),
-                  color: Colors.grey.shade400),
+                  color: Colors.grey.shade200),
               child: Row(
                 children: [
                   Icon(
@@ -101,7 +102,10 @@ class _siyaapppage2State extends State<siyaapppage2> {
                       height: 200, width: 400, fit: BoxFit.cover),
                   Row(
                     children: [
-                      Text('Yogi Food Corner',style: TextStyle(fontSize: 22,fontWeight: FontWeight.bold),),
+                      TextButton(onPressed: () {
+                        Navigator.pushReplacement(context,
+                            MaterialPageRoute(builder: (context) => siyaapp3()));
+                      },child: Text('Yogi Food Corner',style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,color: Colors.black),)),
                       SizedBox(width: 150,),
                       Chip(label: Row(
                         children: [
