@@ -5,6 +5,12 @@ import 'package:siyaa/demoui.dart';
 import 'package:siyaa/preferences.dart';
 import 'package:siyaa/profile.dart';
 import 'package:provider/provider.dart';
+import 'package:siyaa/project1.dart';
+import 'package:siyaa/project3.dart';
+import 'package:siyaa/sign.dart';
+import 'package:siyaa/siyaapp7.dart';
+import 'package:siyaa/travel.dart';
+import 'package:siyaa/zomato.dart';
 import 'DarkThemeStyle.dart';
 import 'login.dart';
 import'demouii.dart';
@@ -14,6 +20,11 @@ import 'siyaapp1.dart';
 import 'siyaapp2.dart';
 import 'siyaapp3.dart';
 import 'siyaapp4.dart';
+import 'siyapage5.dart';
+import 'siyaapp6.dart';
+import 'wd1.dart';
+import 'zomato.dart';
+import 'demo1.dart';
 
 void main()async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -58,7 +69,7 @@ class _MyAppState extends State<MyApp> {
             title: 'Siya\'s Page',
             theme: Styles.themeData(themeChangeProvider.darkTheme, context),
             debugShowCheckedModeBanner: false,
-            home: siyaapp4(),
+            home: demo1(),
           );
         },
       ),
@@ -188,12 +199,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
+
     return Scaffold(
       appBar: AppBar(
         // Here we take the value from the MyHomePage object that was created by

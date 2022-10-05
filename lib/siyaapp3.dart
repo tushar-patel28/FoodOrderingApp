@@ -102,10 +102,10 @@ class _siyaapp3State extends State<siyaapp3> {
                           },
                           child: Text(
                             'Sandwich',
-                            style: TextStyle(fontSize: 22,color: Colors.black26),
+                            style: TextStyle(fontSize: 22,color: Colors.black,fontWeight: FontWeight.bold),
                           )),
                       SizedBox(
-                        width: 205,
+                        width: 211,
                       ),
                       Icon(
                         Icons.arrow_drop_down_sharp,
@@ -129,7 +129,7 @@ class _siyaapp3State extends State<siyaapp3> {
                     children: [
                       Text(
                         'Recommended',
-                        style: TextStyle(fontSize: 22),
+                        style: TextStyle(fontSize: 22,color: Colors.black,fontWeight: FontWeight.bold),
                       ),
                       SizedBox(
                         width: 175,
@@ -156,7 +156,7 @@ class _siyaapp3State extends State<siyaapp3> {
                     children: [
                       Text(
                         'Pizza',
-                        style: TextStyle(fontSize: 22),
+                        style: TextStyle(fontSize: 22,color: Colors.black,fontWeight: FontWeight.bold),
                       ),
                       SizedBox(
                         width: 267,
@@ -183,10 +183,10 @@ class _siyaapp3State extends State<siyaapp3> {
                     children: [
                       Text(
                         'Puff',
-                        style: TextStyle(fontSize: 22),
+                        style: TextStyle(fontSize: 22,color: Colors.black,fontWeight: FontWeight.bold),
                       ),
                       SizedBox(
-                        width: 275,
+                        width: 278,
                       ),
                       Icon(
                         Icons.arrow_drop_down_sharp,
@@ -210,7 +210,7 @@ class _siyaapp3State extends State<siyaapp3> {
                     children: [
                       Text(
                         'Wraps and burger',
-                        style: TextStyle(fontSize: 22),
+                        style: TextStyle(fontSize: 22,color: Colors.black,fontWeight: FontWeight.bold),
                       ),
                       SizedBox(
                         width: 147,
@@ -237,7 +237,7 @@ class _siyaapp3State extends State<siyaapp3> {
                     children: [
                       Text(
                         'Frankie',
-                        style: TextStyle(fontSize: 22),
+                        style: TextStyle(fontSize: 22,color: Colors.black,fontWeight: FontWeight.bold),
                       ),
                       SizedBox(
                         width: 247,
@@ -264,10 +264,10 @@ class _siyaapp3State extends State<siyaapp3> {
                     children: [
                       Text(
                         'Combos',
-                        style: TextStyle(fontSize: 22),
+                        style: TextStyle(fontSize: 22,color: Colors.black,fontWeight: FontWeight.bold),
                       ),
                       SizedBox(
-                        width: 240,
+                        width: 235,
                       ),
                       Icon(
                         Icons.arrow_drop_down_sharp,
