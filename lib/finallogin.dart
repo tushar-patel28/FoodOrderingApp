@@ -10,9 +10,16 @@ class Loginpagef extends StatefulWidget {
 
 class _LoginpagefState extends State<Loginpagef> {
   GlobalKey<ScaffoldState> globalKey = GlobalKey<ScaffoldState>();
-  TextEditingController email = TextEditingController();
-  TextEditingController password = TextEditingController();
+  TextEditingController Email = TextEditingController();
+  TextEditingController Password = TextEditingController();
   @override
+
+
+  Future loginAuth() async{
+
+  }
+
+
   Widget build(BuildContext context) {
 
 
@@ -66,13 +73,13 @@ class _LoginpagefState extends State<Loginpagef> {
             Column(
               children: [
                 MyTextField(
-                    controller: email, hintText: 'email', obscureText: false),
+                    controller: Email, hintText: 'email', obscureText: false),
                 // textField(
                 //     iconColor: Colors.white,
                 //     hintText: 'username',
                 //     icon: Icons.person),
                  SizedBox(height: 30,),
-                MyTextField( controller: password, hintText: 'password', obscureText: true),
+                MyTextField( controller: Password, hintText: 'password', obscureText: true),
                 // textField(
                 //     iconColor: Colors.white,
                 //     hintText: 'password',

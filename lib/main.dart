@@ -32,6 +32,7 @@ import 'demo1.dart';
 import 'fwelcome.dart';
 import 'WelcomePage.dart';
 import 'Signup.dart';
+import 'homepagef.dart';
 
 import 'finallogin.dart';
 import 'signupf.dart';
@@ -79,7 +80,7 @@ class _MyAppState extends State<MyApp> {
             theme: Styles.themeData(themeChangeProvider.darkTheme, context),
             debugShowCheckedModeBanner: false,
 
-            home: Signup(),
+            home: homepagef(),
 
           );
         },

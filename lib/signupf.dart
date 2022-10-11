@@ -1,3 +1,7 @@
+import 'dart:ffi';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import 'my_text_field.dart';
@@ -10,42 +14,97 @@ class Signup extends StatefulWidget {
 }
 
 class _SignupState extends State<Signup> {
-  RegExp regExp = RegExp(Signup.pattern);
-  TextEditingController Firstname=TextEditingController();TextEditingController LastName=TextEditingController();TextEditingController Email=TextEditingController();
+  bool loading=false;
+  //RegExp regExp = RegExp(Signup.pattern);
+  TextEditingController Firstname = TextEditingController();
+  TextEditingController LastName = TextEditingController();
+  TextEditingController Email = TextEditingController();
   TextEditingController Password = TextEditingController();
   GlobalKey<ScaffoldState> globalKey = GlobalKey<ScaffoldState>();
 
-  //@override
-  //Future<Widget> build(BuildContext context) async {
-    //return Container();
-  void validation(){
-    if(Firstname.text.trim().isEmpty||Firstname.text.trim()==null) {
-      final snackBar = SnackBar(content: Text('vhfvhyv'));
-      ScaffoldMessenger.of(context).showSnackBar(snackBar);
-      return;
+  Future sendData() async {
+    try {
+      var userCredential =
+          await FirebaseAuth.instance.createUserWithEmailAndPassword(
+        email: Email.text.trim(),
+        password: Password.text.trim(),
+      );
+
+      if (userCredential.user != null) {
+        await FirebaseFirestore.instance.collection('userData').doc().set({
+          'Firstname': Firstname.text.trim(),
+          'LastName': LastName.text.trim(),
+          'Email': Email.text.trim(),
+          'Password': Password.text.trim(),
+        });
+      }
+    } on FirebaseAuthException catch (e) {
+        print("Exception: ${e.code}");
+      if (e.code == 'weak-password') {
+        globalKey.currentState!.showSnackBar(
+          SnackBar(
+            content: Text("The password provided is too weak."),
+          ),
+        );
+      } else if (e.code == 'email-already-in-use') {
+        globalKey.currentState!.showSnackBar(
+          SnackBar(
+            content: Text("The account already exists for that email"),
+          ),
+        );
+      }
+    } catch (e) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.toString())));
     }
-    else if(regExp.hasMatch(email.text)){
-
-    }
-
-
-
   }
 
 
+  void validation() {
+    String message = '';
+    if (Firstname.text.trim() == '') {
+      message = 'Please enter First name';
+    }
+    else if (LastName.text.trim() == '') {
+      message = 'Please enter Last name';
+    }
+    else if (Email.text.trim() == '') {
+      message = 'Please enter Email';
+    }
+    else if (Password.text.trim() == '') {
+      message = 'Please enter Password';
+    }
+    else {
+      setState((){
+        loading=true;
+      });
+      //If the form is proper then this condition will be called for registration process
+      sendData();
+    }
 
-  Widget button ({required String buttonName, required Color color, required Color textColor, required Null Function() ontap}){
+    if (message != '') {
+      final snackBar = SnackBar(content: Text(message));
+      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+    }
+  }
+
+  Widget button(
+      {required String buttonName,
+      required Color color,
+      required Color textColor,
+      required VoidCallback onTap}) {
     return Container(
       width: 120,
       child: RaisedButton(
           color: color,
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(30)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
           child: Text(
             buttonName,
-            style: TextStyle(fontSize: 20,color: textColor),
+            style: TextStyle(fontSize: 20, color: textColor),
           ),
-          onPressed: () {}),
+          onPressed: onTap),
+      //Here you haven't assigned the onTap method in the onPressed :)
     );
   }
 
@@ -58,7 +117,7 @@ class _SignupState extends State<Signup> {
         child: Container(
           margin: EdgeInsets.symmetric(vertical: 50),
           child: ListView(
-           // crossAxisAlignment: CrossAxisAlignment.start,
+            // crossAxisAlignment: CrossAxisAlignment.start,
             //mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Text(
@@ -75,11 +134,21 @@ class _SignupState extends State<Signup> {
                   children: [
                     MyTextField(
                       controller: Firstname,
-                      obscureText: false,hintText: 'Firstname',),
-                    MyTextField(controller: LastName,obscureText: false,hintText: 'lastname'),
-                    MyTextField(controller: Email, obscureText: false,hintText: 'Email'),
-                    MyTextField(controller: Password, obscureText:true,hintText: 'Password'),
-
+                      obscureText: false,
+                      hintText: 'Firstname',
+                    ),
+                    MyTextField(
+                        controller: LastName,
+                        obscureText: false,
+                        hintText: 'lastname'),
+                    MyTextField(
+                        controller: Email,
+                        obscureText: false,
+                        hintText: 'Email'),
+                    MyTextField(
+                        controller: Password,
+                        obscureText: true,
+                        hintText: 'Password'),
                   ],
                 ),
               ),
@@ -88,13 +157,22 @@ class _SignupState extends State<Signup> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     button(
-                        ontap: (){
-                          validation();
-                        } ,buttonName: 'cancel', color: Colors.grey,textColor: Colors.black),
-                    SizedBox(width: 10,),
+                        onTap: () {
+                          // validation();
+                        },
+                        buttonName: 'cancel',
+                        color: Colors.grey,
+                        textColor: Colors.black),
+                    SizedBox(
+                      width: 10,
+                    ),
                     button(
-                      ontap: (){validation();},
-                        buttonName: 'register', color: Colors.red,textColor: Colors.white),
+                        onTap: () {
+                          validation();
+                        },
+                        buttonName: 'register',
+                        color: Colors.red,
+                        textColor: Colors.white),
                   ],
                 ),
               )
