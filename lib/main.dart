@@ -1,5 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+
 // 'package:siyaa/ChangeTheme.dart';
 import 'package:siyaa/demoui.dart';
 import 'package:siyaa/finallogin.dart';
@@ -17,7 +18,8 @@ import 'package:siyaa/zomato.dart';
 
 import 'DarkThemeStyle.dart';
 import 'login.dart';
-import'demouii.dart';
+import 'demouii.dart';
+
 //import 'ChangeTheme.darthange';
 import 'RANDOM.dart';
 import 'siyaapp1.dart';
@@ -36,12 +38,11 @@ import 'homepagef.dart';
 
 import 'finallogin.dart';
 import 'signupf.dart';
-void main()async {
+
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Firebase.initializeApp();
-
-  // await FirebaseAuth.i
 
   runApp(const MyApp());
 }
@@ -79,9 +80,7 @@ class _MyAppState extends State<MyApp> {
             title: 'Siya\'s Page',
             theme: Styles.themeData(themeChangeProvider.darkTheme, context),
             debugShowCheckedModeBanner: false,
-
             home: homepagef(),
-
           );
         },
       ),
@@ -227,7 +226,6 @@ class _MyHomePageState extends State<MyHomePage> {
         // Center is a layout widget. It takes a single child and positions it
         // in the middle of the parent.
         child: Column(
-
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             const Text(

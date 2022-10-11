@@ -1,33 +1,33 @@
 {
   "project_info": {
-    "project_number": "1059269017736",
-    "project_id": "foodtimeapp-83b5f",
-    "storage_bucket": "foodtimeapp-83b5f.appspot.com"
+    "project_number": "913032635392",
+    "project_id": "foodtime-app",
+    "storage_bucket": "foodtime-app.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1059269017736:android:ff0a2962d2cdea8ee79f3d",
+        "mobilesdk_app_id": "1:913032635392:android:1c3e2b31510c9956fde4e5",
         "android_client_info": {
-          "package_name": "com.chatapp"
+          "package_name": "com.foodtime"
         }
       },
       "oauth_client": [
         {
-          "client_id": "1059269017736-36nk3oq126mda1rcg3i4dpttfstbl7nj.apps.googleusercontent.com",
+          "client_id": "913032635392-d8ohtp15eiju2ckna0kggfhusi8i4r72.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyBjkJ77P6IfH5KtCu9PWdcawAccizmOKK0"
+          "current_key": "AIzaSyDBlU028Y80yI9ZyE9Uno_DM75hrLmTCLc"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "1059269017736-36nk3oq126mda1rcg3i4dpttfstbl7nj.apps.googleusercontent.com",
+              "client_id": "913032635392-d8ohtp15eiju2ckna0kggfhusi8i4r72.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

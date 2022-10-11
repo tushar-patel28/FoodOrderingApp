@@ -1,8 +1,8 @@
-import 'dart:ffi';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:siyaa/homepagef.dart';
 
 import 'my_text_field.dart';
 
@@ -14,32 +14,56 @@ class Signup extends StatefulWidget {
 }
 
 class _SignupState extends State<Signup> {
-  bool loading=false;
+  bool loading = false;
+
   //RegExp regExp = RegExp(Signup.pattern);
   TextEditingController Firstname = TextEditingController();
   TextEditingController LastName = TextEditingController();
   TextEditingController Email = TextEditingController();
   TextEditingController Password = TextEditingController();
   GlobalKey<ScaffoldState> globalKey = GlobalKey<ScaffoldState>();
+  FirebaseAuth? auth;
+
+  @override
+  void initState() {
+    super.initState();
+    auth = FirebaseAuth.instance;
+  }
 
   Future sendData() async {
+    FirebaseFirestore db = FirebaseFirestore.instance;
     try {
-      var userCredential =
-          await FirebaseAuth.instance.createUserWithEmailAndPassword(
+      final User? user = (await auth?.createUserWithEmailAndPassword(
         email: Email.text.trim(),
         password: Password.text.trim(),
-      );
+      ))!
+          .user;
 
-      if (userCredential.user != null) {
-        await FirebaseFirestore.instance.collection('userData').doc().set({
-          'Firstname': Firstname.text.trim(),
-          'LastName': LastName.text.trim(),
-          'Email': Email.text.trim(),
-          'Password': Password.text.trim(),
+      if (user != null) {
+        print('User: $user');
+        setState(() {
+          db.collection('userData').get().then((value) {
+            int listSize = value.docs.length;
+            db.collection('userData').doc((listSize + 1).toString()).set({
+              'Firstname': Firstname.text.trim(),
+              'LastName': LastName.text.trim(),
+              'Email': Email.text.trim(),
+              'Password': Password.text.trim(),
+            }).whenComplete(() async {
+              /*SharedPreferences prefs = await SharedPreferences.getInstance();
+            //Prefs to check if user is logged in or not on next launch
+            prefs.setBool("userLoginPref", true);*/
+              print('Signup Complete');
+
+              //Navigate to Homepage
+              /*Navigator.pushReplacement(
+                context, MaterialPageRoute(builder: (context) => homepagef()));*/
+            });
+          });
         });
       }
     } on FirebaseAuthException catch (e) {
-        print("Exception: ${e.code}");
+      print("Exception: ${e.code}");
       if (e.code == 'weak-password') {
         globalKey.currentState!.showSnackBar(
           SnackBar(
@@ -59,24 +83,19 @@ class _SignupState extends State<Signup> {
     }
   }
 
-
   void validation() {
     String message = '';
     if (Firstname.text.trim() == '') {
       message = 'Please enter First name';
-    }
-    else if (LastName.text.trim() == '') {
+    } else if (LastName.text.trim() == '') {
       message = 'Please enter Last name';
-    }
-    else if (Email.text.trim() == '') {
+    } else if (Email.text.trim() == '') {
       message = 'Please enter Email';
-    }
-    else if (Password.text.trim() == '') {
+    } else if (Password.text.trim() == '') {
       message = 'Please enter Password';
-    }
-    else {
-      setState((){
-        loading=true;
+    } else {
+      setState(() {
+        loading = true;
       });
       //If the form is proper then this condition will be called for registration process
       sendData();

@@ -1,4 +1,4 @@
-package com.chatapp
+package com.foodtime
 
 import io.flutter.embedding.android.FlutterActivity
 
