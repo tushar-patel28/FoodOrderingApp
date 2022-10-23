@@ -46,6 +46,7 @@ import 'finallogin.dart';
 import 'signupf.dart';
 import 'CartPage.dart';
 
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -93,7 +94,8 @@ class _MyAppState extends State<MyApp> {
                   scaffoldBackgroundColor: Color(0xff2b2b2b),
                   themeChangeProvider.darkTheme, context),
               debugShowCheckedModeBanner: false,
-              home: DetailPage(),
+              home: homepagef(
+              ),
             ),
           );
         },

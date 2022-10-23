@@ -1,16 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:siyaa/homepagef.dart';
+import 'package:siyaa/my_provider.dart';
 
-class DetailPage extends StatefulWidget {
-  const DetailPage({Key? key}) : super(key: key);
+class DetailPage extends StatefulWidget{
+  final String image;
+  final int price;
+  final String name;
 
+  var quantity;
+  DetailPage ({required this.price,required this.image,required this.name});
   @override
-  State<DetailPage> createState() => _DetailPageState();
-}
+  Widget build(BuildContext context)
+  {
+    Myprovider provider = Provider.of<Myprovider>(context);
+    
+    
 
-class _DetailPageState extends State<DetailPage> {
-  @override
-  Widget build(BuildContext context) {
-    //return Container();
     return Scaffold(
       backgroundColor: Colors.black,
       //scaffoldBackgroundColor: Color(0xff2b2b2b),
@@ -22,7 +28,9 @@ class _DetailPageState extends State<DetailPage> {
             Icons.arrow_back,
             color: Colors.white,
           ),
-          onPressed: () {},
+          onPressed: () {
+            Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context)=> homepagef()));
+          },
         ),
       ),
       body: Column(
@@ -32,7 +40,7 @@ class _DetailPageState extends State<DetailPage> {
             child: Container(
               child: CircleAvatar(
                 radius: 110,
-                backgroundImage: AssetImage('images/image17.png'),
+                backgroundImage: NetworkImage(image),
               ),
                 //color: Colors.red,
                 ),
@@ -53,7 +61,7 @@ class _DetailPageState extends State<DetailPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Veg Cheese pizza',
+                    name,
                     style: TextStyle(fontSize: 40, color: Colors.white),
                   ),
 
@@ -65,14 +73,21 @@ class _DetailPageState extends State<DetailPage> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Container(
+                      GestureDetector(
+                        onTap: (){
+                          setState((){
+                            quantity--;
+                          });
+                        },
+                        child: Container(
 
-                        height: 40,
-                        width: 50,
-                        decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(10)),
-                        child: Icon(Icons.remove),
+                          height: 40,
+                          width: 50,
+                          decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(10)),
+                          child: Icon(Icons.remove),
+                        ),
                       ),
                       Text(
                         '1',
@@ -81,13 +96,18 @@ class _DetailPageState extends State<DetailPage> {
                             fontSize: 20,
                             fontWeight: FontWeight.bold),
                       ),
-                      Container(
-                        height: 40,
-                        width: 50,
-                        decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(10)),
-                        child: Icon(Icons.add),
+                      GestureDetector(
+                        onTap: (){
+
+                        },
+                        child: Container(
+                          height: 40,
+                          width: 50,
+                          decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(10)),
+                          child: Icon(Icons.add),
+                        ),
                       ),
                       Row(
                         //mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -95,7 +115,7 @@ class _DetailPageState extends State<DetailPage> {
                         //crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text(
-                            '₹110',
+                            '₹ $price',
                             style: TextStyle(color: Colors.white, fontSize: 30),
                           ),
                         ],
@@ -121,7 +141,9 @@ class _DetailPageState extends State<DetailPage> {
                     width: double.infinity,
                     //color: Colors.pink,
                     //decoration: BoxDecoration(color: Colors.grey.shade600),
-                    child: RaisedButton(onPressed: () {},
+                    child: RaisedButton(onPressed: () {
+                      provider.addToCart(image: image, name: name, price: price, quantity: 123);
+                    },
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -143,4 +165,12 @@ class _DetailPageState extends State<DetailPage> {
       ),
     );
   }
+
+  @override
+  State<StatefulWidget> createState() {
+    // TODO: implement createState
+    throw UnimplementedError();
+  }
+
+  void setState(Null Function() param0) {}
 }

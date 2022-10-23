@@ -1,4 +1,6 @@
-import 'dart:js';
+//library dart.js;
+
+//import 'dart:js';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
@@ -6,9 +8,12 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:siyaa/categories.dart';
 import 'package:siyaa/categories_model.dart';
+import 'package:siyaa/detail_page.dart';
 import 'package:siyaa/food_categories_model.dart';
 import 'package:siyaa/my_provider.dart';
+//import 'package:path/path.dart';
 
+import 'bottom_Cointainer.dart';
 import 'food_model.dart';
 
 class homepagef extends StatefulWidget {
@@ -33,9 +38,18 @@ class _homepagefState extends State<homepagef> {
 
   //
   List<FoodModel> singleFoodList = [];
+
   //
   List<FoodCategoriesModel> burgerCategoriesList = [];
 
+  //
+  List<FoodCategoriesModel> sandwichCategoriesList = [];
+
+  //
+  List<FoodCategoriesModel> pizzaCategoriesList = [];
+
+  //
+  List<FoodCategoriesModel> puffCategoriesList = [];
 
   Widget drawer({required String name, required IconData icon}) {
     return ListTile(
@@ -50,24 +64,14 @@ class _homepagefState extends State<homepagef> {
     );
   }
 
-  Widget bottomContainer(
+  Widget categoriesContainer(
       {required String image,
-      required int price,
       required String name,
       required VoidCallback onTap}) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-
-      ),
-    );
-  }
-
-  Widget categoriesContainer({required String image, required String name,required Function onTap}) {
     return Column(
       children: [
         GestureDetector(
-           onTap: OnTap,
+          onTap: onTap,
           child: Container(
             margin: EdgeInsets.only(left: 20),
             height: 65,
@@ -97,11 +101,18 @@ class _homepagefState extends State<homepagef> {
   Widget burger() {
     return Row(
       children: burgerList
-          .map((e) => categoriesContainer(image: e.image, name: e.name,onTap: () {
-
-      }
-
-      ))
+          .map((e) => categoriesContainer(
+              image: e.image,
+              name: e.name,
+              onTap: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => Categories(
+                        list: burgerCategoriesList,
+                      ),
+                    ));
+              }))
           .toList(),
     );
   }
@@ -109,8 +120,18 @@ class _homepagefState extends State<homepagef> {
   //2nd
   Widget Sandwich() {
     return Row(
-      children: SandwichList.map(
-          (e) => categoriesContainer(image: e.image, name: e.name,onTap: (){})).toList(),
+      children: SandwichList.map((e) => categoriesContainer(
+          image: e.image,
+          name: e.name,
+          onTap: () {
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => Categories(
+                    list: sandwichCategoriesList,
+                  ),
+                ));
+          })).toList(),
     );
   }
 
@@ -118,7 +139,18 @@ class _homepagefState extends State<homepagef> {
   Widget pizza() {
     return Row(
       children: pizzaList
-          .map((e) => categoriesContainer(image: e.image, name: e.name,onTap: (){}))
+          .map((e) => categoriesContainer(
+              image: e.image,
+              name: e.name,
+              onTap: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => Categories(
+                        list: pizzaCategoriesList,
+                      ),
+                    ));
+              }))
           .toList(),
     );
   }
@@ -127,7 +159,18 @@ class _homepagefState extends State<homepagef> {
   Widget puff() {
     return Row(
       children: puffList
-          .map((e) => categoriesContainer(image: e.image, name: e.name,onTap: (){}))
+          .map((e) => categoriesContainer(
+              image: e.image,
+              name: e.name,
+              onTap: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => Categories(
+                        list: puffCategoriesList,
+                      ),
+                    ));
+              }))
           .toList(),
     );
   }
@@ -151,10 +194,18 @@ class _homepagefState extends State<homepagef> {
 
     provider.getFoodList();
     singleFoodList = provider.throwFoodModelList;
-    print('Length: ${singleFoodList.length}');
     // burger category list
     provider.getBurgerCategoriesList();
     burgerCategoriesList = provider.throwBurgerCategoriesList;
+    //sandwich
+    provider.getsandwichCategoriesList();
+    sandwichCategoriesList = provider.throwSandwichCategoriesList;
+    //pizza
+    provider.getPizzaCategoriesList();
+    pizzaCategoriesList = provider.throwPizzaCategoriesList;
+    //puff
+    provider.getPuffCategoriesList();
+    puffCategoriesList = provider.throwPuffCategoriesList;
 
     // return Container();
     return Scaffold(
@@ -262,11 +313,19 @@ class _homepagefState extends State<homepagef> {
                   primary: false,
                   children: singleFoodList
                       .map(
-                        (e) => bottomContainer(
+                        (e) => BottomContainer(
                             image: e.image,
                             price: e.price,
                             name: e.name,
-                            onTap: () {}),
+                            onTap: () {
+                              Navigator.of(context)
+                                  .pushReplacement(MaterialPageRoute(
+                                      builder: (context) => DetailPage(
+                                            image: e.image,
+                                            name: e.name,
+                                            price: e.price,
+                                          )));
+                            }),
                       )
                       .toList(),
                   // children: [
@@ -322,6 +381,5 @@ class _homepagefState extends State<homepagef> {
     });
   }
 
-  void OnTap() {
-  }
+  void OnTap() {}
 }

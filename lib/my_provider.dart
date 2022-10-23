@@ -145,7 +145,7 @@ class Myprovider extends ChangeNotifier {
           image: element.data()['image'],
           name: element.data()['name'],
           price: element.data()['price']);
-      print(foodModel.name);
+      // print(foodModel.name);
       newFoodModelList.add(foodModel);
     });
     foodModelList = newFoodModelList;
@@ -155,21 +155,159 @@ class Myprovider extends ChangeNotifier {
   get throwFoodModelList {
     return foodModelList;
   }
+
   //burger Categories list
-List<FoodCategoriesModel> burgerCategoriesList = [];
+  List<FoodCategoriesModel> burgerCategoriesList = [];
   late FoodCategoriesModel burgerCategoriesModel;
-  Future<void> getBurgerCategoriesList()async {
+
+  Future<void> getBurgerCategoriesList() async {
     List<FoodCategoriesModel> newBurgerCategoriesList = [];
-    QuerySnapshot<Map<String, dynamic>> queryDocumentSnapshot = await FirebaseFirestore.instance.collection('burger').get();
-    queryDocumentSnapshot.docs.forEach((element){
-      burgerCategoriesModel = FoodCategoriesModel(name: element.data()['name'], image: element.data()['image'], price: element.data()['price']);
+    QuerySnapshot<Map<String, dynamic>> queryDocumentSnapshot =
+        await FirebaseFirestore.instance
+            .collection('foodcategories')
+            .doc('3OClwtLQxCwRzLdm7v6N')
+            .collection('burger')
+            .get();
+    queryDocumentSnapshot.docs.forEach((element) {
+      burgerCategoriesModel = FoodCategoriesModel(
+          name: element.data()['name'],
+          image: element.data()['image'],
+          price: element.data()['price']);
       newBurgerCategoriesList.add(burgerCategoriesModel);
-      burgerCategoriesList = newBurgerCategoriesList;
     });
+    burgerCategoriesList = newBurgerCategoriesList;
+    // print(burgerCategoriesModel.name);
   }
-  get throwBurgerCategoriesList{
+
+  get throwBurgerCategoriesList {
     return burgerCategoriesList;
   }
+
+  //sandwich category list
+  List<FoodCategoriesModel> sandwichCategoriesList = [];
+  late FoodCategoriesModel sandwichCategoriesModel;
+
+  Future<void> getsandwichCategoriesList() async {
+    List<FoodCategoriesModel> newsandwichCategoriesList = [];
+    QuerySnapshot<Map<String, dynamic>> queryDocumentSnapshot =
+    await FirebaseFirestore.instance
+        .collection('foodcategories')
+        .doc('3OClwtLQxCwRzLdm7v6N')
+        .collection('Sandwich')
+        .get();
+    queryDocumentSnapshot.docs.forEach((element) {
+      sandwichCategoriesModel = FoodCategoriesModel(
+          name: element.data()['name'],
+          image: element.data()['image'],
+          price: element.data()['price']);
+      newsandwichCategoriesList.add(sandwichCategoriesModel);
+    });
+    sandwichCategoriesList = newsandwichCategoriesList;
+     //print(sandwichCategoriesModel.name);
+  }
+
+  get throwSandwichCategoriesList {
+    return sandwichCategoriesList;
+  }
+
+  // Pizza category list
+  List<FoodCategoriesModel> pizzaCategoriesList = [];
+  late FoodCategoriesModel pizzaCategoriesModel;
+
+  Future<void> getPizzaCategoriesList() async {
+    List<FoodCategoriesModel> newPizzaCategoriesList = [];
+    QuerySnapshot<Map<String, dynamic>> queryDocumentSnapshot =
+    await FirebaseFirestore.instance
+        .collection('foodcategories')
+        .doc('3OClwtLQxCwRzLdm7v6N')
+        .collection('Pizza')
+        .get();
+    queryDocumentSnapshot.docs.forEach((element) {
+      pizzaCategoriesModel = FoodCategoriesModel(
+          name: element.data()['name'],
+          image: element.data()['image'],
+          price: element.data()['price']);
+      newPizzaCategoriesList.add(pizzaCategoriesModel);
+    });
+    pizzaCategoriesList = newPizzaCategoriesList;
+   // print(pizzaCategoriesModel.name);
+  }
+
+  get throwPizzaCategoriesList {
+    return pizzaCategoriesList;
+  }
+
+
+  //puff category
+  List<FoodCategoriesModel> puffCategoriesList = [];
+  late FoodCategoriesModel puffCategoriesModel;
+
+  Future<void> getPuffCategoriesList() async {
+    List<FoodCategoriesModel> newPuffCategoriesList = [];
+    QuerySnapshot<Map<String, dynamic>> queryDocumentSnapshot =
+    await FirebaseFirestore.instance
+        .collection('foodcategories')
+        .doc('3OClwtLQxCwRzLdm7v6N')
+        .collection('Puff')
+        .get();
+    queryDocumentSnapshot.docs.forEach((element) {
+      puffCategoriesModel = FoodCategoriesModel(
+          name: element.data()['name'],
+          image: element.data()['image'],
+          price: element.data()['price']);
+      newPuffCategoriesList.add(puffCategoriesModel);
+    });
+    puffCategoriesList = newPuffCategoriesList;
+    // print(pizzaCategoriesModel.name);
+  }
+
+  get throwPuffCategoriesList {
+    return puffCategoriesList;
+  }
+
+
+
+  /*List<CartModel> CartList = [];
+  List<CartModel> newcartList = [];
+  late CartModel cartModel;
+  void addToCart({
+    required String image,
+    required String name,
+    required int price,
+    required int quantity,
+  }) {
+    cartModel = CartModel(
+      image: image,
+      name: name,
+      price: price,
+      quantity: quantity,
+    );
+    newCartList.add(cartModel);
+    cartList = newCartList;
+  }
+
+  get throwCartList {
+    return cartList;
+  }
+*/
+
+
+  //add to cart
+/*List<CartModel> CartList= [];
+  List<CartModel> cartList= [];
+   late CartModel cartModel;
+  void addToCart({required String image,required String name, required int price,required int quantity}){
+    cartModel = CartModel(image: image, name: name, price: price, quantity: quantity);
+  }
+  get throwCartList{
+    return cartList;
+  }*/
+
+
+
+
+
+
 
 /*List<CartModel> cartList = [];
   List<CartModel> newCartList = [];
