@@ -83,6 +83,23 @@ class _SignupState extends State<Signup> {
     }
   }
 
+  //Making a function for check purpose only
+  void checkSendData() {
+    FirebaseFirestore db = FirebaseFirestore.instance;
+
+    db.collection('userData').get().then((value) {
+      int listSize = value.docs.length;
+      db.collection('userData').doc((listSize + 1).toString()).set({
+        'Firstname': 'Check',
+        'LastName': '124',
+        'Email': 'abc@gmail.com',
+        'Password': '123456',
+      }).whenComplete(() async {
+        print('Signup Complete');
+      });
+    });
+  }
+
   void validation() {
     String message = '';
     if (Firstname.text.trim() == '') {
@@ -146,6 +163,7 @@ class _SignupState extends State<Signup> {
                     fontSize: 40,
                     fontWeight: FontWeight.bold),
               ),
+              SizedBox(height: 50,),
               Container(
                 height: 300,
                 child: Column(
@@ -154,12 +172,12 @@ class _SignupState extends State<Signup> {
                     MyTextField(
                       controller: Firstname,
                       obscureText: false,
-                      hintText: 'Firstname',
+                      hintText: 'First name',
                     ),
                     MyTextField(
                         controller: LastName,
                         obscureText: false,
-                        hintText: 'lastname'),
+                        hintText: 'Last name'),
                     MyTextField(
                         controller: Email,
                         obscureText: false,
@@ -171,6 +189,7 @@ class _SignupState extends State<Signup> {
                   ],
                 ),
               ),
+              SizedBox(height: 50,),
               SafeArea(
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -188,6 +207,7 @@ class _SignupState extends State<Signup> {
                     button(
                         onTap: () {
                           validation();
+                          // checkSendData();
                         },
                         buttonName: 'register',
                         color: Colors.red,

@@ -14,7 +14,7 @@ class DarkThemeProvider with ChangeNotifier {
 }
 
 class Styles {
-  static ThemeData themeData(bool isDarkTheme, BuildContext context) {
+  static ThemeData themeData(bool isDarkTheme, BuildContext context, {required Color scaffoldBackgroundColor}) {
     return ThemeData(
       primarySwatch: Colors.red,
       primaryColor: isDarkTheme ? Colors.black : Colors.white,

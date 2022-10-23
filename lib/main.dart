@@ -1,8 +1,13 @@
+import 'dart:developer';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:siyaa/INTERNAL.dart';
+import 'package:siyaa/Smitpatel.dart';
 
 // 'package:siyaa/ChangeTheme.dart';
 import 'package:siyaa/demoui.dart';
+import 'package:siyaa/detail_page.dart';
 import 'package:siyaa/finallogin.dart';
 import 'package:siyaa/preferences.dart';
 import 'package:siyaa/profile.dart';
@@ -22,6 +27,7 @@ import 'demouii.dart';
 
 //import 'ChangeTheme.darthange';
 import 'RANDOM.dart';
+import 'my_provider.dart';
 import 'siyaapp1.dart';
 import 'siyaapp2.dart';
 import 'siyaapp3.dart';
@@ -38,6 +44,7 @@ import 'homepagef.dart';
 
 import 'finallogin.dart';
 import 'signupf.dart';
+import 'CartPage.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -76,11 +83,18 @@ class _MyAppState extends State<MyApp> {
       },
       child: Consumer<DarkThemeProvider>(
         builder: (context, value, child) {
-          return MaterialApp(
-            title: 'Siya\'s Page',
-            theme: Styles.themeData(themeChangeProvider.darkTheme, context),
-            debugShowCheckedModeBanner: false,
-            home: homepagef(),
+          return MultiProvider(
+            providers: [
+              ChangeNotifierProvider(create: (_) => Myprovider()),
+            ],
+            child: MaterialApp(
+              title: 'Siya\'s Page',
+              theme: Styles.themeData(
+                  scaffoldBackgroundColor: Color(0xff2b2b2b),
+                  themeChangeProvider.darkTheme, context),
+              debugShowCheckedModeBanner: false,
+              home: DetailPage(),
+            ),
           );
         },
       ),

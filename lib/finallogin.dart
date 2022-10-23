@@ -54,7 +54,7 @@ class _LoginpagefState extends State<Loginpagef> {
             Column(
               children: [
                 MyTextField(
-                    controller: Email, hintText: 'email', obscureText: false),
+                    controller: Email, hintText: 'Email', obscureText: false),
                 // textField(
                 //     iconColor: Colors.white,
                 //     hintText: 'username',
@@ -64,7 +64,7 @@ class _LoginpagefState extends State<Loginpagef> {
                 ),
                 MyTextField(
                     controller: Password,
-                    hintText: 'password',
+                    hintText: 'Password',
                     obscureText: true),
                 // textField(
                 //     iconColor: Colors.white,
@@ -95,6 +95,7 @@ class _LoginpagefState extends State<Loginpagef> {
                   'Newuser',
                   style: TextStyle(color: Colors.grey),
                 ),
+                Text('?',style: TextStyle(color: Colors.grey),),
                 Text(
                   'Register now',
                   style: TextStyle(color: Colors.red),
