@@ -3,19 +3,23 @@ import 'package:provider/provider.dart';
 import 'package:siyaa/homepagef.dart';
 import 'package:siyaa/my_provider.dart';
 
-class DetailPage extends StatefulWidget{
+class DetailPage extends StatefulWidget {
   final String image;
   final int price;
   final String name;
 
-  var quantity;
-  DetailPage ({required this.price,required this.image,required this.name});
+  DetailPage({required this.price, required this.image, required this.name});
+
   @override
-  Widget build(BuildContext context)
-  {
+  State<DetailPage> createState() => _DetailPageState();
+}
+
+class _DetailPageState extends State<DetailPage> {
+  int quantity = 1;
+
+  @override
+  Widget build(BuildContext context) {
     Myprovider provider = Provider.of<Myprovider>(context);
-    
-    
 
     return Scaffold(
       backgroundColor: Colors.black,
@@ -29,7 +33,8 @@ class DetailPage extends StatefulWidget{
             color: Colors.white,
           ),
           onPressed: () {
-            Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context)=> homepagef()));
+            Navigator.of(context).pushReplacement(
+                MaterialPageRoute(builder: (context) => homepagef()));
           },
         ),
       ),
@@ -40,10 +45,10 @@ class DetailPage extends StatefulWidget{
             child: Container(
               child: CircleAvatar(
                 radius: 110,
-                backgroundImage: NetworkImage(image),
+                backgroundImage: NetworkImage(widget.image),
               ),
-                //color: Colors.red,
-                ),
+              //color: Colors.red,
+            ),
           ),
           Expanded(
             flex: 2,
@@ -61,26 +66,23 @@ class DetailPage extends StatefulWidget{
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    name,
+                    widget.name,
                     style: TextStyle(fontSize: 40, color: Colors.white),
                   ),
-
                   Text(
                     'The super delicious veg pizza',
                     style: TextStyle(color: Colors.white),
                   ),
-
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       GestureDetector(
-                        onTap: (){
-                          setState((){
+                        onTap: () {
+                          setState(() {
                             quantity--;
                           });
                         },
                         child: Container(
-
                           height: 40,
                           width: 50,
                           decoration: BoxDecoration(
@@ -97,9 +99,7 @@ class DetailPage extends StatefulWidget{
                             fontWeight: FontWeight.bold),
                       ),
                       GestureDetector(
-                        onTap: (){
-
-                        },
+                        onTap: () {},
                         child: Container(
                           height: 40,
                           width: 50,
@@ -115,7 +115,7 @@ class DetailPage extends StatefulWidget{
                         //crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text(
-                            '₹ $price',
+                            '₹ ${widget.price}',
                             style: TextStyle(color: Colors.white, fontSize: 30),
                           ),
                         ],
@@ -141,18 +141,34 @@ class DetailPage extends StatefulWidget{
                     width: double.infinity,
                     //color: Colors.pink,
                     //decoration: BoxDecoration(color: Colors.grey.shade600),
-                    child: RaisedButton(onPressed: () {
-                      provider.addToCart(image: image, name: name, price: price, quantity: 123);
-                    },
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
+                    child: RaisedButton(
+                      onPressed: () {
+                        provider.addToCart(
+                            image: widget.image,
+                            name: widget.name,
+                            price: widget.price,
+                            quantity: 1);
+                      },
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.shopping_cart,color: Colors.black,),
-                          SizedBox(width: 10,),
-                          Text('Add to Cart',style: TextStyle(fontSize: 20,color: Colors.black,),)
+                          Icon(
+                            Icons.shopping_cart,
+                            color: Colors.black,
+                          ),
+                          SizedBox(
+                            width: 10,
+                          ),
+                          Text(
+                            'Add to Cart',
+                            style: TextStyle(
+                              fontSize: 20,
+                              color: Colors.black,
+                            ),
+                          )
                         ],
                       ),
                     ),
@@ -165,12 +181,4 @@ class DetailPage extends StatefulWidget{
       ),
     );
   }
-
-  @override
-  State<StatefulWidget> createState() {
-    // TODO: implement createState
-    throw UnimplementedError();
-  }
-
-  void setState(Null Function() param0) {}
 }

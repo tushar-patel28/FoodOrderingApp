@@ -27,24 +27,30 @@ class Categories extends StatelessWidget {
         primary: false,
         children: list
             .map(
-              (e) =>
-              BottomContainer(
-
-                  image: e.image, price: e.price, name: e.name, onTap: () {
-                    Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) =>DetailPage(
-                      image: e.image,
-                      name: e.name,
-                      price: e.price,
-                    ),),);
-              }),
-        )
+              (e) => BottomContainer(
+                  image: e.image,
+                  price: e.price,
+                  name: e.name,
+                  onTap: () {
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(
+                        builder: (context) => DetailPage(
+                          image: e.image,
+                          name: e.name,
+                          price: e.price,
+                        ),
+                      ),
+                    );
+                  }),
+            )
             .toList(),
       ),
     );
   }
 
-  bottomContainer({required image,
-    required price,
-    required name,
-    required Null Function() onTap}) {}
+  bottomContainer(
+      {required image,
+      required price,
+      required name,
+      required Null Function() onTap}) {}
 }

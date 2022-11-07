@@ -13,11 +13,11 @@ class Myprovider extends ChangeNotifier {
   Future<void> getburgerCategory() async {
     List<CategoriesModel> newBurgerList = [];
     QuerySnapshot<Map<String, dynamic>> queryDocumentSnapshot =
-        await FirebaseFirestore.instance
-            .collection('categories')
-            .doc('0D8sPXgogukGI2C2Gjhq')
-            .collection('burger')
-            .get();
+    await FirebaseFirestore.instance
+        .collection('categories')
+        .doc('0D8sPXgogukGI2C2Gjhq')
+        .collection('burger')
+        .get();
     queryDocumentSnapshot.docs.forEach((element) {
       var burgerModel = CategoriesModel(
           image: element.data()['image'], name: element.data()['name']);
@@ -37,15 +37,19 @@ class Myprovider extends ChangeNotifier {
 
   late CartModel cartModel;
 
-  void addToCart(
-      {required String image,
-      required String name,
-      required int price,
-      required int quantity}) {
+  void addToCart({required String image,
+    required String name,
+    required int price,
+    required int quantity}) {
     cartModel =
         CartModel(image: image, name: name, price: price, quantity: quantity);
     newCartList.add(cartModel);
     cartList = newCartList;
+  }
+
+
+  get throwCartList {
+    return cartList;
   }
 
   get throwburgerList {
@@ -60,11 +64,11 @@ class Myprovider extends ChangeNotifier {
   Future<void> getSandwichCategory() async {
     List<CategoriesModel> newSandwichList = [];
     QuerySnapshot<Map<String, dynamic>> queryDocumentSnapshot =
-        await FirebaseFirestore.instance
-            .collection('categories')
-            .doc('0D8sPXgogukGI2C2Gjhq')
-            .collection('Sandwich')
-            .get();
+    await FirebaseFirestore.instance
+        .collection('categories')
+        .doc('0D8sPXgogukGI2C2Gjhq')
+        .collection('Sandwich')
+        .get();
     queryDocumentSnapshot.docs.forEach((element) {
       var SandwichModel = CategoriesModel(
           image: element.data()['image'], name: element.data()['name']);
@@ -86,11 +90,11 @@ class Myprovider extends ChangeNotifier {
   Future<void> getPizzaCategory() async {
     List<CategoriesModel> newPizzaList = [];
     QuerySnapshot<Map<String, dynamic>> queryDocumentSnapshot =
-        await FirebaseFirestore.instance
-            .collection('categories')
-            .doc('0D8sPXgogukGI2C2Gjhq')
-            .collection('Pizza')
-            .get();
+    await FirebaseFirestore.instance
+        .collection('categories')
+        .doc('0D8sPXgogukGI2C2Gjhq')
+        .collection('Pizza')
+        .get();
     queryDocumentSnapshot.docs.forEach((element) {
       var pizzaModel = CategoriesModel(
           image: element.data()['image'], name: element.data()['name']);
@@ -112,11 +116,11 @@ class Myprovider extends ChangeNotifier {
   Future<void> getPuffCategory() async {
     List<CategoriesModel> newPuffList = [];
     QuerySnapshot<Map<String, dynamic>> queryDocumentSnapshot =
-        await FirebaseFirestore.instance
-            .collection('categories')
-            .doc('0D8sPXgogukGI2C2Gjhq')
-            .collection('Puff')
-            .get();
+    await FirebaseFirestore.instance
+        .collection('categories')
+        .doc('0D8sPXgogukGI2C2Gjhq')
+        .collection('Puff')
+        .get();
     queryDocumentSnapshot.docs.forEach((element) {
       var puffModel = CategoriesModel(
           image: element.data()['image'], name: element.data()['name']);
@@ -139,7 +143,7 @@ class Myprovider extends ChangeNotifier {
     List<FoodModel> newFoodModelList = [];
 
     QuerySnapshot<Map<String, dynamic>> queryDocumentSnapshot =
-        await FirebaseFirestore.instance.collection('Foods').get();
+    await FirebaseFirestore.instance.collection('Foods').get();
     queryDocumentSnapshot.docs.forEach((element) {
       foodModel = FoodModel(
           image: element.data()['image'],
@@ -163,11 +167,11 @@ class Myprovider extends ChangeNotifier {
   Future<void> getBurgerCategoriesList() async {
     List<FoodCategoriesModel> newBurgerCategoriesList = [];
     QuerySnapshot<Map<String, dynamic>> queryDocumentSnapshot =
-        await FirebaseFirestore.instance
-            .collection('foodcategories')
-            .doc('3OClwtLQxCwRzLdm7v6N')
-            .collection('burger')
-            .get();
+    await FirebaseFirestore.instance
+        .collection('foodcategories')
+        .doc('3OClwtLQxCwRzLdm7v6N')
+        .collection('burger')
+        .get();
     queryDocumentSnapshot.docs.forEach((element) {
       burgerCategoriesModel = FoodCategoriesModel(
           name: element.data()['name'],
@@ -203,7 +207,7 @@ class Myprovider extends ChangeNotifier {
       newsandwichCategoriesList.add(sandwichCategoriesModel);
     });
     sandwichCategoriesList = newsandwichCategoriesList;
-     //print(sandwichCategoriesModel.name);
+    //print(sandwichCategoriesModel.name);
   }
 
   get throwSandwichCategoriesList {
@@ -230,7 +234,7 @@ class Myprovider extends ChangeNotifier {
       newPizzaCategoriesList.add(pizzaCategoriesModel);
     });
     pizzaCategoriesList = newPizzaCategoriesList;
-   // print(pizzaCategoriesModel.name);
+    // print(pizzaCategoriesModel.name);
   }
 
   get throwPizzaCategoriesList {
@@ -266,7 +270,6 @@ class Myprovider extends ChangeNotifier {
   }
 
 
-
   /*List<CartModel> CartList = [];
   List<CartModel> newcartList = [];
   late CartModel cartModel;
@@ -288,8 +291,7 @@ class Myprovider extends ChangeNotifier {
 
   get throwCartList {
     return cartList;
-  }
-*/
+  }*/
 
 
   //add to cart
@@ -302,30 +304,17 @@ class Myprovider extends ChangeNotifier {
   get throwCartList{
     return cartList;
   }*/
-
-
-
-
-
-
-
-/*List<CartModel> cartList = [];
-  List<CartModel> newCartList = [];
-
-  late CartModel cartModel;
-
-  void addToCart(
-      {required String image,
-        required String name,
-        required int price,
-        required int quantity}) {
-    cartModel =
-        CartModel(image: image, name: name, price: price, quantity: quantity);
-    newCartList.add(cartModel);
-    cartList = newCartList;
+  int totalprice() {
+    int total = 0;
+    for (var element in cartList) {
+      total += element.price * element.quantity;
+    }
+    return total;
   }
 
-  get throwCartList {
-    return cartList;
-  }*/
+  void delete(int index) {
+    cartList.removeAt(index);
+    notifyListeners();
+  }
+
 }

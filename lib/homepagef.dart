@@ -13,6 +13,7 @@ import 'package:siyaa/food_categories_model.dart';
 import 'package:siyaa/my_provider.dart';
 //import 'package:path/path.dart';
 
+import 'CartPage.dart';
 import 'bottom_Cointainer.dart';
 import 'food_model.dart';
 
@@ -51,8 +52,10 @@ class _homepagefState extends State<homepagef> {
   //
   List<FoodCategoriesModel> puffCategoriesList = [];
 
-  Widget drawer({required String name, required IconData icon}) {
+  Widget drawer(
+      {required String name, required IconData icon, VoidCallback? onTap}) {
     return ListTile(
+      onTap: onTap,
       leading: Icon(
         icon,
         color: Colors.white,
@@ -227,7 +230,14 @@ class _homepagefState extends State<homepagef> {
                     accountName: Text('siya'),
                     accountEmail: Text('siya@gmail.com')),
                 drawer(name: 'profile', icon: Icons.person),
-                drawer(name: 'cart', icon: Icons.shopping_cart),
+                drawer(
+                    name: 'cart',
+                    icon: Icons.shopping_cart,
+                    onTap: () {
+                      Navigator.pop(context);
+                      Navigator.push(context,
+                          MaterialPageRoute(builder: (context) => CartPage()));
+                    }),
                 drawer(name: 'order', icon: Icons.person),
                 Divider(
                   thickness: 2,
