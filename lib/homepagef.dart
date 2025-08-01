@@ -264,10 +264,12 @@ class _homepagefState extends State<homepagef> {
         actions: [
           Padding(
             padding: const EdgeInsets.all(8.0),
-            child: CircleAvatar(
-              backgroundColor: Colors.red,
-              backgroundImage: AssetImage('images/image22.png'),
-            ),
+            /*child: (
+
+
+             // backgroundColor: Colors.red,
+             // backgroundImage: AssetImage('images/image22.png'),
+            ),*/
           ),
         ],
       ),
@@ -310,10 +312,9 @@ class _homepagefState extends State<homepagef> {
                 ],
               ),
             ),
-            SafeArea(
+            Expanded(
               child: Container(
                 margin: EdgeInsets.symmetric(horizontal: 10),
-                height: 510,
                 child: GridView.count(
                   crossAxisCount: 2,
                   childAspectRatio: 0.8,

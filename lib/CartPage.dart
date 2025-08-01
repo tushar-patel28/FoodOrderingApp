@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:siyaa/PaymentScreen.dart';
 import 'package:siyaa/my_provider.dart';
 import 'CartModel.dart';
 
@@ -34,13 +35,18 @@ class _CartPageState extends State<CartPage> {
               '\₹ $total',
               style: TextStyle(color: Colors.white, fontSize: 30),
             ),
-            Text(
+            /*Text(
               'Checkout',
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 25,
                   fontWeight: FontWeight.bold),
-            )
+            ),*/
+            TextButton(
+                onPressed: () {
+                  Navigator.pushReplacement(context,
+                      MaterialPageRoute(builder: (context) => PaymentScreen()));
+                },child: Text('Checkout',style: TextStyle(fontSize: 22,color: Colors.white),)),
           ],
         ),
       ),

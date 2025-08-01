@@ -1,50 +1,29 @@
-import 'dart:developer';
-
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:siyaa/INTERNAL.dart';
-import 'package:siyaa/Smitpatel.dart';
-
-// 'package:siyaa/ChangeTheme.dart';
-import 'package:siyaa/demoui.dart';
-import 'package:siyaa/detail_page.dart';
-import 'package:siyaa/finallogin.dart';
+import 'package:provider/provider.dart';
+import 'package:siyaa/homepagef.dart';
+import 'package:siyaa/phone.dart';
 import 'package:siyaa/preferences.dart';
 import 'package:siyaa/profile.dart';
-import 'package:provider/provider.dart';
 
-import 'package:siyaa/project1.dart';
-import 'package:siyaa/project3.dart';
-import 'package:siyaa/sign.dart';
-import 'package:siyaa/siyaapp7.dart';
-import 'package:siyaa/travel.dart';
-import 'package:siyaa/welcomepage.dart';
-import 'package:siyaa/zomato.dart';
 
-import 'DarkThemeStyle.dart';
-import 'login.dart';
-import 'demouii.dart';
+import 'package:siyaa/oldrunninglogin.dart';
+import 'package:siyaa/homepg2.dart';
+import 'package:siyaa/oldmenu.dart';import 'package:siyaa/sandwich.dart';
+import 'package:siyaa/puff.dart';
 
-//import 'ChangeTheme.darthange';
-import 'RANDOM.dart';
-import 'my_provider.dart';
-import 'siyaapp1.dart';
-import 'siyaapp2.dart';
-import 'siyaapp3.dart';
-import 'siyaapp4.dart';
-import 'siyapage5.dart';
-import 'siyaapp6.dart';
-import 'wd1.dart';
-import 'zomato.dart';
-import 'demo1.dart';
-import 'fwelcome.dart';
-import 'WelcomePage.dart';
-import 'Signup.dart';
-import 'homepagef.dart';
+import 'package:siyaa/checkout.dart';
+import 'package:siyaa/sandbuy.dart';
+import 'package:siyaa/siyaapp6.dart';
+import 'package:siyaa/verify.dart';
 
-import 'finallogin.dart';
-import 'signupf.dart';
 import 'CartPage.dart';
+import 'DarkThemeStyle.dart';
+import 'PaymentScreen.dart';
+import 'finallogin.dart';
+import 'fwelcome.dart';
+import 'login.dart';
+import 'my_provider.dart';
 
 
 void main() async {
@@ -89,13 +68,12 @@ class _MyAppState extends State<MyApp> {
               ChangeNotifierProvider(create: (_) => Myprovider()),
             ],
             child: MaterialApp(
-              title: 'Siya\'s Page',
+              title: 'Vraj\'s Page',
               theme: Styles.themeData(
                   scaffoldBackgroundColor: Color(0xff2b2b2b),
                   themeChangeProvider.darkTheme, context),
               debugShowCheckedModeBanner: false,
-              home: homepagef(
-              ),
+              home: checkout(),
             ),
           );
         },

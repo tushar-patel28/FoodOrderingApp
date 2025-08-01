@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:siyaa/homepagef.dart';
 import 'package:siyaa/my_text_field.dart';
 
 class Loginpagef extends StatefulWidget {
@@ -47,7 +48,7 @@ class _LoginpagefState extends State<Loginpagef> {
                 'Login',
                 style: TextStyle(
                     color: Colors.white,
-                    fontSize: 40,
+                    fontSize: 35,
                     fontWeight: FontWeight.bold),
               ),
             ),
@@ -73,7 +74,7 @@ class _LoginpagefState extends State<Loginpagef> {
               ],
             ),
             Container(
-              width: 200,
+              width: 180,
               height: 60,
               child: RaisedButton(
                 color: Colors.red,
@@ -82,10 +83,16 @@ class _LoginpagefState extends State<Loginpagef> {
                 onPressed: () {
                   validate();
                 },
-                child: Text(
-                  'Login',
-                  style: TextStyle(color: Colors.white, fontSize: 20),
-                ),
+                child: TextButton(
+                    onPressed: () {
+                      FocusManager.instance.primaryFocus?.unfocus();
+                      Navigator.pushReplacement(context,
+                          MaterialPageRoute(builder: (context) => homepagef()));
+                    },
+                    child: Text(
+                      'Continue',
+                      style: TextStyle(fontSize: 20, color: Colors.black),
+                    )),
               ),
             ),
             Row(
@@ -95,7 +102,10 @@ class _LoginpagefState extends State<Loginpagef> {
                   'Newuser',
                   style: TextStyle(color: Colors.grey),
                 ),
-                Text('?',style: TextStyle(color: Colors.grey),),
+                Text(
+                  '?',
+                  style: TextStyle(color: Colors.grey),
+                ),
                 Text(
                   'Register now',
                   style: TextStyle(color: Colors.red),

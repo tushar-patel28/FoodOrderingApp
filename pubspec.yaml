@@ -42,6 +42,9 @@ dependencies:
   cloud_firestore: ^3.1.18
 
   provider: ^6.0.4
+  pay: ^1.0.11
+
+
 
 
 dev_dependencies:
