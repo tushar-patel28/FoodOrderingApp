@@ -175,12 +175,6 @@ This project is available for educational purposes. Please check with the reposi
 - Vraj08 - [@Vraj08](https://github.com/Vraj08)
 - Dipschamp - [@Dipschamp](https://github.com/Dipschamp)
 
-## 📧 Contact
-
-For questions or feedback, please reach out to:
-- Email: tusharptl1525@gmail.com
-- GitHub: [@tushar-patel28](https://github.com/tushar-patel28)
-
 ## 🙏 Acknowledgments
 
 - Flutter team for the amazing framework
